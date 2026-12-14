@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+release/
+build/icon.iconset/
+build/icon.png
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+HANDOFF.md
