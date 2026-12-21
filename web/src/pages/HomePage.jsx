@@ -9,6 +9,7 @@ import { useStore, articleCache } from '../store.jsx';
 
 export default function HomePage({ activeId, onOpen, onOpenExternal }) {
   const store = useStore();
+  const { toast, listVersion } = store;
   const [recent, setRecent] = useState([]);
   const [highlights, setHighlights] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,13 +21,13 @@ export default function HomePage({ activeId, onOpen, onOpenExternal }) {
       setHighlights(r.highlights);
       for (const a of [...r.recent, ...r.highlights]) articleCache.set(a.id, a);
     } catch (e) {
-      store.toast(e.message, 'error');
+      toast(e.message, 'error');
     } finally {
       setLoading(false);
     }
-  }, [store]);
+  }, [toast]);
 
-  useEffect(() => { load(); }, [load, store.listVersion]);
+  useEffect(() => { load(); }, [load, listVersion]);
 
   const onContext = (e, a) => store.openMenu(e, articleMenuItems(store, a));
 

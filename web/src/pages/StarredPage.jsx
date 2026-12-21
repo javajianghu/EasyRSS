@@ -8,7 +8,7 @@ import { useStore } from '../store.jsx';
 
 export default function StarredPage({ activeId, onOpen, onOpenExternal }) {
   const store = useStore();
-  const fetcher = useCallback((offset) => api.articles({ starred: 1, limit: 50, offset }), []);
+  const fetcher = useCallback((offset, limit = 50) => api.articles({ starred: 1, limit, offset }), []);
   const list = useArticleList({ queryKey: 'starred', fetcher, activeId, onOpen, onOpenExternal });
 
   const header = (

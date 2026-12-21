@@ -83,10 +83,13 @@ node server/index.js export [subs.opml]
 ## 测试
 
 ```bash
-npm test
+npm test        # 后端集成测试
+npm run test:ui # 界面集成测试（先执行 npm run build）
 ```
 
 `scripts/smoke-test.mjs` 是完全离线的集成测试：本地起模拟站点（RSS 2.0、Atom、网站自动发现、原文页），再起真实 API，覆盖订阅增删改、去重、已读/星标、正文提取与净化、分类操作、搜索、OPML 导入导出、刷新与级联删除、设置读写，共 41 条断言。
+
+`scripts/ui-test.mjs` 在 jsdom 中加载真实构建产物 `web/dist`，配合本地模拟订阅源与真实 API 服务，驱动界面完成「订阅列表 → 加载第二页 → 点击标题 → 星标 → 批量标记」流程，断言列表不重新拉取、DOM 不重建、滚动位置不变、已读与星标状态就地更新，共 14 条断言。
 
 ## 打包 macOS 应用
 

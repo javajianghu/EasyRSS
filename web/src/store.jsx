@@ -94,6 +94,8 @@ export function StoreProvider({ children }) {
   const markRead = useCallback(async (articleId, read) => {
     try {
       await api.setRead(articleId, read);
+      const cached = articleCache.get(articleId);
+      if (cached) cached.readAt = read ? Date.now() : null;
       setState((s) => {
         if (!s) return s;
         const art = articleCache.get(articleId);
@@ -106,13 +108,14 @@ export function StoreProvider({ children }) {
         });
         return { ...s, feeds, categories, unreadTotal: Math.max(0, s.unreadTotal + delta) };
       });
-      bumpList();
     } catch (e) { toast(e.message, 'error'); }
-  }, [toast, bumpList]);
+  }, [toast]);
 
   const toggleStar = useCallback(async (articleId, starred) => {
     try {
       await api.setStar(articleId, starred);
+      const cached = articleCache.get(articleId);
+      if (cached) cached.starred = starred;
       setState((s) => s ? { ...s, starredTotal: Math.max(0, s.starredTotal + (starred ? 1 : -1)) } : s);
       bumpList();
     } catch (e) { toast(e.message, 'error'); }

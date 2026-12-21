@@ -19,7 +19,7 @@ const NAV = [
 ];
 
 function SearchResults({ q, activeId, onOpen, onOpenExternal, onExit }) {
-  const fetcher = useCallback((offset) => api.articles({ q, limit: 50, offset }), [q]);
+  const fetcher = useCallback((offset, limit = 50) => api.articles({ q, limit, offset }), [q]);
   const list = useArticleList({ queryKey: 'search:' + q, fetcher, activeId, onOpen, onOpenExternal });
   return (
     <>

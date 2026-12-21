@@ -13,6 +13,7 @@
     "dev:web": "vite",
     "build": "vite build",
     "test": "node scripts/smoke-test.mjs",
+    "test:ui": "npm run build && node scripts/ui-test.mjs",
     "icon": "python3 scripts/make_icon.py",
     "dist": "npm run build && npm run icon && ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --mac --x64 --arm64",
     "dist:dir": "npm run build && npm run icon && ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ electron-builder --mac --arm64 --dir"

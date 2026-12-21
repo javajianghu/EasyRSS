@@ -66,8 +66,9 @@ export default function ReaderPane({ articleId }) {
     );
   }
 
-  const starred = article ? !!article.starred : false;
-  const isRead = article ? !!article.readAt : true;
+  const live = article ? articleCache.get(article.id) : null;
+  const starred = live ? !!live.starred : !!article?.starred;
+  const isRead = live ? !!live.readAt : !!article?.readAt;
 
   return (
     <div className="reader-pane">

@@ -23,9 +23,9 @@ export default function SubscriptionsPage({ activeId, onOpen, onOpenExternal }) 
   }, [selection, state]);
 
   const fetcher = useCallback(
-    (offset) => {
+    (offset, limit = 50) => {
       if (!selection) return Promise.resolve({ items: [], total: 0, hasMore: false });
-      const params = { limit: 50, offset };
+      const params = { limit, offset };
       if (selection.type === 'category') params.categoryId = selection.id;
       else params.feedId = selection.id;
       return api.articles(params);
