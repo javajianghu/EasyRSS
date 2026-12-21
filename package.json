@@ -1,6 +1,6 @@
 {
   "name": "easyrss",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "EasyRSS — 本地优先的 RSS 阅读器（浏览器 + macOS 桌面应用）",
   "type": "module",
   "main": "electron/main.js",

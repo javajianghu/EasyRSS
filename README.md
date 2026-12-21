@@ -98,7 +98,7 @@ npm run icon                 # 生成 build/icon.icns（需要 python3、sips、
 npm run dist                 # 构建前端 + 图标 + 双架构 DMG
 ```
 
-产物在 `release/`：`EasyRSS-1.0.0-arm64.dmg`（Apple Silicon）与 `EasyRSS-1.0.0-x64.dmg`（Intel）。构建时通过 `ELECTRON_MIRROR` 使用国内镜像下载 Electron 发行包。
+产物在 `release/`：`EasyRSS-1.0.1-arm64.dmg`（Apple Silicon）与 `EasyRSS-1.0.1-x64.dmg`（Intel）。构建时通过 `ELECTRON_MIRROR` 使用国内镜像下载 Electron 发行包。
 
 只构建本机架构的 .app 目录（调试用）：`npm run dist:dir`。
 
